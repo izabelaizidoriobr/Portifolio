@@ -46,7 +46,7 @@
 
         <a href="sobre.html">Sobre</a>
 
-        <a href="contato.html" class="navbar-contact">
+        <a href="#contato" class="navbar-contact">
           Contato
         </a>
 
@@ -670,7 +670,7 @@
           <!-- Informações -->
           <div class="contact-details">
 
-            <a href="mailto:seuemail@email.com" class="contact-detail">
+            <a href="mailto:izabelaizidoriobr@gmail.com" class="contact-detail">
               <span class="detail-icon">
                 <img src="./assets/icon/arrow_diagonal.svg" alt="" aria-hidden="true">
               </span>
@@ -703,6 +703,9 @@
         <div class="contact-form-wrapper reveal">
 
           <form class="contact-form" id="contactForm" novalidate>
+
+            <!-- Campo oculto anti-spam (deve ficar vazio) -->
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
 
             <!-- Nome -->
             <div class="form-field">
@@ -740,7 +743,10 @@
                   Empresa
                 </label>
 
-                <input type="text" id="company" name="company" placeholder="Sua empresa" autocomplete="organization">
+                <input type="text" id="company" name="company" placeholder="Sua empresa" autocomplete="organization"
+                  required>
+
+                <span class="field-error"></span>
 
               </div>
 
@@ -937,7 +943,7 @@
       <nav class="site-footer__bottom-links">
         <a href="/index.html">Início</a>
         <a href="projetos.html">Projetos</a>
-        <a href="contato.html">Contato</a>
+        <a href="#contato">Contato</a>
       </nav>
 
     </div>

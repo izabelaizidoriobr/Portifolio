@@ -14,16 +14,16 @@ const mobileBreakpoint = 768;
 ================================ */
 
 function toggleMenu() {
-    const isOpen = navbarNav.classList.toggle("is-open");
+  const isOpen = navbarNav.classList.toggle("is-open");
 
-    menuToggle.classList.toggle("is-active", isOpen);
+  menuToggle.classList.toggle("is-active", isOpen);
 
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
 
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Fechar menu" : "Abrir menu"
-    );
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Fechar menu" : "Abrir menu"
+  );
 }
 
 
@@ -32,13 +32,13 @@ function toggleMenu() {
 ================================ */
 
 function closeMenu() {
-    navbarNav.classList.remove("is-open");
+  navbarNav.classList.remove("is-open");
 
-    menuToggle.classList.remove("is-active");
+  menuToggle.classList.remove("is-active");
 
-    menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-expanded", "false");
 
-    menuToggle.setAttribute("aria-label", "Abrir menu");
+  menuToggle.setAttribute("aria-label", "Abrir menu");
 }
 
 
@@ -52,20 +52,20 @@ menuToggle.addEventListener("click", toggleMenu);
 
 // Fechar ao clicar em qualquer link
 navbarNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
+  link.addEventListener("click", closeMenu);
 });
 
 
 // Fechar ao clicar fora da navbar
 document.addEventListener("click", (event) => {
 
-    const isOpen = navbarNav.classList.contains("is-open");
+  const isOpen = navbarNav.classList.contains("is-open");
 
-    const clickedInsideNavbar = navbar.contains(event.target);
+  const clickedInsideNavbar = navbar.contains(event.target);
 
-    if (isOpen && !clickedInsideNavbar) {
-        closeMenu();
-    }
+  if (isOpen && !clickedInsideNavbar) {
+    closeMenu();
+  }
 
 });
 
@@ -73,9 +73,9 @@ document.addEventListener("click", (event) => {
 // Fechar com a tecla ESC
 document.addEventListener("keydown", (event) => {
 
-    if (event.key === "Escape") {
-        closeMenu();
-    }
+  if (event.key === "Escape") {
+    closeMenu();
+  }
 
 });
 
@@ -83,9 +83,9 @@ document.addEventListener("keydown", (event) => {
 // Fechar ao voltar para desktop
 window.addEventListener("resize", () => {
 
-    if (window.innerWidth > mobileBreakpoint) {
-        closeMenu();
-    }
+  if (window.innerWidth > mobileBreakpoint) {
+    closeMenu();
+  }
 
 });
 
@@ -93,454 +93,454 @@ window.addEventListener("resize", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const carousel = document.querySelector(
-        ".projects-carousel"
+  const carousel = document.querySelector(
+    ".projects-carousel"
+  );
+
+  const track = document.querySelector(
+    ".projects-track"
+  );
+
+  const slides = Array.from(
+    document.querySelectorAll(".project-slide")
+  );
+
+  const previousButton = document.querySelector(
+    ".projects-arrow-prev"
+  );
+
+  const nextButton = document.querySelector(
+    ".projects-arrow-next"
+  );
+
+
+  /* =====================================================
+     VERIFICAÇÃO
+  ===================================================== */
+
+  if (
+    !carousel ||
+    !track ||
+    slides.length === 0 ||
+    !previousButton ||
+    !nextButton
+  ) {
+    return;
+  }
+
+
+  /* =====================================================
+     ESTADO
+  ===================================================== */
+
+  let currentIndex = 0;
+
+  let startX = 0;
+
+  let dragDistance = 0;
+
+  let isDragging = false;
+
+
+  /* =====================================================
+     CALCULAR POSIÇÃO
+  ===================================================== */
+
+  function getPosition() {
+
+    const slide = slides[currentIndex];
+
+    if (!slide) {
+      return 0;
+    }
+
+
+    const slideWidth =
+      slide.getBoundingClientRect().width;
+
+
+    const containerWidth =
+      carousel.getBoundingClientRect().width;
+
+
+    const isMobile =
+      window.innerWidth <= 600;
+
+
+    /*
+     * MOBILE
+     *
+     * Mostra uma parte do próximo projeto.
+     */
+
+    if (isMobile) {
+
+      return currentIndex * slideWidth;
+
+    }
+
+
+    /*
+     * DESKTOP / TABLET
+     *
+     * Centraliza o projeto principal.
+     */
+
+    return (
+      currentIndex * slideWidth
+      - (containerWidth - slideWidth) / 2
     );
 
-    const track = document.querySelector(
-        ".projects-track"
-    );
-
-    const slides = Array.from(
-        document.querySelectorAll(".project-slide")
-    );
-
-    const previousButton = document.querySelector(
-        ".projects-arrow-prev"
-    );
-
-    const nextButton = document.querySelector(
-        ".projects-arrow-next"
-    );
+  }
 
 
-    /* =====================================================
-       VERIFICAÇÃO
-    ===================================================== */
+  /* =====================================================
+     ATUALIZAR CAROUSEL
+  ===================================================== */
+
+  function updateCarousel(animate = true) {
+
+    track.style.transition = animate
+      ? "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)"
+      : "none";
+
+
+    const position = getPosition();
+
+
+    track.style.transform =
+      `translate3d(${-position}px, 0, 0)`;
+
+  }
+
+
+  /* =====================================================
+     PRÓXIMO
+  ===================================================== */
+
+  function nextProject() {
+
+    currentIndex++;
+
+    if (currentIndex >= slides.length) {
+      currentIndex = 0;
+    }
+
+    updateCarousel(true);
+
+  }
+
+
+  /* =====================================================
+     ANTERIOR
+  ===================================================== */
+
+  function previousProject() {
+
+    currentIndex--;
+
+    if (currentIndex < 0) {
+      currentIndex = slides.length - 1;
+    }
+
+    updateCarousel(true);
+
+  }
+
+
+  /* =====================================================
+     BOTÕES
+  ===================================================== */
+
+  nextButton.addEventListener(
+    "click",
+    nextProject
+  );
+
+
+  previousButton.addEventListener(
+    "click",
+    previousProject
+  );
+
+
+  /* =====================================================
+     INÍCIO DO ARRASTE
+  ===================================================== */
+
+  function startDrag(event) {
+
+    isDragging = true;
+
+    carousel.classList.add("is-dragging");
+
+    startX = getPointerX(event);
+
+    dragDistance = 0;
+
+    track.style.transition = "none";
+
+  }
+
+
+  /* =====================================================
+     DURANTE O ARRASTE
+  ===================================================== */
+
+  function moveDrag(event) {
+
+    if (!isDragging) {
+      return;
+    }
+
+
+    const currentX =
+      getPointerX(event);
+
+
+    dragDistance =
+      currentX - startX;
+
+
+    /*
+     * Movimento visual
+     */
+
+    const basePosition =
+      getPosition();
+
+
+    track.style.transform =
+      `translate3d(${-basePosition + dragDistance}px, 0, 0)`;
+
+
+    /*
+     * Evita seleção de texto.
+     */
+
+    if (Math.abs(dragDistance) > 5) {
+
+      event.preventDefault();
+
+    }
+
+  }
+
+
+  /* =====================================================
+     FINALIZAR ARRASTE
+  ===================================================== */
+
+  function endDrag() {
+
+    if (!isDragging) {
+      return;
+    }
+
+
+    isDragging = false;
+
+    carousel.classList.remove("is-dragging");
+
+
+    const minimumSwipe = 60;
+
+
+    /*
+     * Arrastou para esquerda
+     */
+
+    if (dragDistance < -minimumSwipe) {
+
+      nextProject();
+
+    }
+
+
+    /*
+     * Arrastou para direita
+     */
+
+    else if (dragDistance > minimumSwipe) {
+
+      previousProject();
+
+    }
+
+
+    /*
+     * Arraste insuficiente
+     */
+
+    else {
+
+      updateCarousel(true);
+
+    }
+
+
+    startX = 0;
+
+    dragDistance = 0;
+
+  }
+
+
+  /* =====================================================
+     POSIÇÃO DO POINTER
+  ===================================================== */
+
+  function getPointerX(event) {
 
     if (
-        !carousel ||
-        !track ||
-        slides.length === 0 ||
-        !previousButton ||
-        !nextButton
+      event.touches &&
+      event.touches.length
     ) {
-        return;
+
+      return event.touches[0].clientX;
+
     }
 
 
-    /* =====================================================
-       ESTADO
-    ===================================================== */
+    if (
+      event.changedTouches &&
+      event.changedTouches.length
+    ) {
 
-    let currentIndex = 0;
+      return event.changedTouches[0].clientX;
 
-    let startX = 0;
-
-    let dragDistance = 0;
-
-    let isDragging = false;
+    }
 
 
-    /* =====================================================
-       CALCULAR POSIÇÃO
-    ===================================================== */
+    return event.clientX;
 
-    function getPosition() {
-
-        const slide = slides[currentIndex];
-
-        if (!slide) {
-            return 0;
-        }
+  }
 
 
-        const slideWidth =
-            slide.getBoundingClientRect().width;
+  /* =====================================================
+     TOUCH
+  ===================================================== */
+
+  carousel.addEventListener(
+    "touchstart",
+    startDrag,
+    { passive: true }
+  );
 
 
-        const containerWidth =
-            carousel.getBoundingClientRect().width;
+  carousel.addEventListener(
+    "touchmove",
+    moveDrag,
+    { passive: false }
+  );
 
 
-        const isMobile =
-            window.innerWidth <= 600;
+  carousel.addEventListener(
+    "touchend",
+    endDrag
+  );
 
 
-        /*
-         * MOBILE
-         *
-         * Mostra uma parte do próximo projeto.
-         */
-
-        if (isMobile) {
-
-            return currentIndex * slideWidth;
-
-        }
+  carousel.addEventListener(
+    "touchcancel",
+    endDrag
+  );
 
 
-        /*
-         * DESKTOP / TABLET
-         *
-         * Centraliza o projeto principal.
-         */
+  /* =====================================================
+     MOUSE
+  ===================================================== */
 
-        return (
-            currentIndex * slideWidth
-            - (containerWidth - slideWidth) / 2
+  carousel.addEventListener(
+    "mousedown",
+    startDrag
+  );
+
+
+  window.addEventListener(
+    "mousemove",
+    moveDrag
+  );
+
+
+  window.addEventListener(
+    "mouseup",
+    endDrag
+  );
+
+
+  /* =====================================================
+     TECLADO
+  ===================================================== */
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+
+      const activeElement =
+        document.activeElement;
+
+
+      const isTyping =
+        activeElement &&
+        (
+          activeElement.tagName === "INPUT" ||
+          activeElement.tagName === "TEXTAREA" ||
+          activeElement.tagName === "SELECT"
         );
 
-    }
+
+      if (isTyping) {
+        return;
+      }
 
 
-    /* =====================================================
-       ATUALIZAR CAROUSEL
-    ===================================================== */
+      if (event.key === "ArrowRight") {
 
-    function updateCarousel(animate = true) {
+        nextProject();
 
-        track.style.transition = animate
-            ? "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)"
-            : "none";
+      }
 
 
-        const position = getPosition();
+      if (event.key === "ArrowLeft") {
 
+        previousProject();
 
-        track.style.transform =
-            `translate3d(${-position}px, 0, 0)`;
-
-    }
-
-
-    /* =====================================================
-       PRÓXIMO
-    ===================================================== */
-
-    function nextProject() {
-
-        currentIndex++;
-
-        if (currentIndex >= slides.length) {
-            currentIndex = 0;
-        }
-
-        updateCarousel(true);
+      }
 
     }
+  );
 
 
-    /* =====================================================
-       ANTERIOR
-    ===================================================== */
+  /* =====================================================
+     RESPONSIVIDADE
+  ===================================================== */
 
-    function previousProject() {
-
-        currentIndex--;
-
-        if (currentIndex < 0) {
-            currentIndex = slides.length - 1;
-        }
-
-        updateCarousel(true);
-
-    }
+  let resizeTimer;
 
 
-    /* =====================================================
-       BOTÕES
-    ===================================================== */
+  window.addEventListener(
+    "resize",
+    () => {
 
-    nextButton.addEventListener(
-        "click",
-        nextProject
-    );
+      clearTimeout(resizeTimer);
 
 
-    previousButton.addEventListener(
-        "click",
-        previousProject
-    );
+      resizeTimer = setTimeout(() => {
 
+        updateCarousel(false);
 
-    /* =====================================================
-       INÍCIO DO ARRASTE
-    ===================================================== */
-
-    function startDrag(event) {
-
-        isDragging = true;
-
-        carousel.classList.add("is-dragging");
-
-        startX = getPointerX(event);
-
-        dragDistance = 0;
-
-        track.style.transition = "none";
+      }, 150);
 
     }
+  );
 
 
-    /* =====================================================
-       DURANTE O ARRASTE
-    ===================================================== */
+  /* =====================================================
+     INICIALIZAÇÃO
+  ===================================================== */
 
-    function moveDrag(event) {
-
-        if (!isDragging) {
-            return;
-        }
-
-
-        const currentX =
-            getPointerX(event);
-
-
-        dragDistance =
-            currentX - startX;
-
-
-        /*
-         * Movimento visual
-         */
-
-        const basePosition =
-            getPosition();
-
-
-        track.style.transform =
-            `translate3d(${-basePosition + dragDistance}px, 0, 0)`;
-
-
-        /*
-         * Evita seleção de texto.
-         */
-
-        if (Math.abs(dragDistance) > 5) {
-
-            event.preventDefault();
-
-        }
-
-    }
-
-
-    /* =====================================================
-       FINALIZAR ARRASTE
-    ===================================================== */
-
-    function endDrag() {
-
-        if (!isDragging) {
-            return;
-        }
-
-
-        isDragging = false;
-
-        carousel.classList.remove("is-dragging");
-
-
-        const minimumSwipe = 60;
-
-
-        /*
-         * Arrastou para esquerda
-         */
-
-        if (dragDistance < -minimumSwipe) {
-
-            nextProject();
-
-        }
-
-
-        /*
-         * Arrastou para direita
-         */
-
-        else if (dragDistance > minimumSwipe) {
-
-            previousProject();
-
-        }
-
-
-        /*
-         * Arraste insuficiente
-         */
-
-        else {
-
-            updateCarousel(true);
-
-        }
-
-
-        startX = 0;
-
-        dragDistance = 0;
-
-    }
-
-
-    /* =====================================================
-       POSIÇÃO DO POINTER
-    ===================================================== */
-
-    function getPointerX(event) {
-
-        if (
-            event.touches &&
-            event.touches.length
-        ) {
-
-            return event.touches[0].clientX;
-
-        }
-
-
-        if (
-            event.changedTouches &&
-            event.changedTouches.length
-        ) {
-
-            return event.changedTouches[0].clientX;
-
-        }
-
-
-        return event.clientX;
-
-    }
-
-
-    /* =====================================================
-       TOUCH
-    ===================================================== */
-
-    carousel.addEventListener(
-        "touchstart",
-        startDrag,
-        { passive: true }
-    );
-
-
-    carousel.addEventListener(
-        "touchmove",
-        moveDrag,
-        { passive: false }
-    );
-
-
-    carousel.addEventListener(
-        "touchend",
-        endDrag
-    );
-
-
-    carousel.addEventListener(
-        "touchcancel",
-        endDrag
-    );
-
-
-    /* =====================================================
-       MOUSE
-    ===================================================== */
-
-    carousel.addEventListener(
-        "mousedown",
-        startDrag
-    );
-
-
-    window.addEventListener(
-        "mousemove",
-        moveDrag
-    );
-
-
-    window.addEventListener(
-        "mouseup",
-        endDrag
-    );
-
-
-    /* =====================================================
-       TECLADO
-    ===================================================== */
-
-    document.addEventListener(
-        "keydown",
-        (event) => {
-
-            const activeElement =
-                document.activeElement;
-
-
-            const isTyping =
-                activeElement &&
-                (
-                    activeElement.tagName === "INPUT" ||
-                    activeElement.tagName === "TEXTAREA" ||
-                    activeElement.tagName === "SELECT"
-                );
-
-
-            if (isTyping) {
-                return;
-            }
-
-
-            if (event.key === "ArrowRight") {
-
-                nextProject();
-
-            }
-
-
-            if (event.key === "ArrowLeft") {
-
-                previousProject();
-
-            }
-
-        }
-    );
-
-
-    /* =====================================================
-       RESPONSIVIDADE
-    ===================================================== */
-
-    let resizeTimer;
-
-
-    window.addEventListener(
-        "resize",
-        () => {
-
-            clearTimeout(resizeTimer);
-
-
-            resizeTimer = setTimeout(() => {
-
-                updateCarousel(false);
-
-            }, 150);
-
-        }
-    );
-
-
-    /* =====================================================
-       INICIALIZAÇÃO
-    ===================================================== */
-
-    updateCarousel(false);
+  updateCarousel(false);
 
 });
 
@@ -552,43 +552,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const sobreSection = document.querySelector(".sobre");
+  const sobreSection = document.querySelector(".sobre");
 
-    if (!sobreSection) {
-        return;
-    }
+  if (!sobreSection) {
+    return;
+  }
 
 
-    /* =====================================================
-       OBSERVER
-    ===================================================== */
+  /* =====================================================
+     OBSERVER
+  ===================================================== */
 
-    const observer = new IntersectionObserver(
+  const observer = new IntersectionObserver(
 
-        (entries, observerInstance) => {
+    (entries, observerInstance) => {
 
-            entries.forEach((entry) => {
+      entries.forEach((entry) => {
 
-                if (entry.isIntersecting) {
+        if (entry.isIntersecting) {
 
-                    entry.target.classList.add("is-visible");
+          entry.target.classList.add("is-visible");
 
-                    observerInstance.unobserve(entry.target);
+          observerInstance.unobserve(entry.target);
 
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.15
         }
 
-    );
+      });
+
+    },
+
+    {
+      threshold: 0.15
+    }
+
+  );
 
 
-    observer.observe(sobreSection);
+  observer.observe(sobreSection);
 
 });
 
@@ -597,333 +597,339 @@ document.addEventListener("DOMContentLoaded", () => {
    CONTATO
    ================================================== */
 
+const FORM_ENDPOINT =
+  "https://formsubmit.co/ajax/izabelaizidoriobr@gmail.com";
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    const form = document.getElementById("contactForm");
-    const statusMessage = document.getElementById("formStatus");
+  const form = document.getElementById("contactForm");
+  const statusMessage = document.getElementById("formStatus");
 
-    if (!form) return;
+  if (!form) return;
 
 
-    /* ==================================================
-       ANIMAÇÃO DE ENTRADA
-       ================================================== */
+  /* ==================================================
+     ANIMAÇÃO DE ENTRADA
+     ================================================== */
 
-    const revealElements = document.querySelectorAll(".reveal");
+  const revealElements = document.querySelectorAll(".reveal");
 
-    const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
 
-            entries.forEach((entry) => {
+      entries.forEach((entry) => {
 
-                if (entry.isIntersecting) {
+        if (entry.isIntersecting) {
 
-                    entry.target.classList.add("active");
+          entry.target.classList.add("active");
 
-                    observer.unobserve(entry.target);
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.12
+          observer.unobserve(entry.target);
         }
-    );
+
+      });
+
+    },
+    {
+      threshold: 0.12
+    }
+  );
 
 
-    revealElements.forEach((element) => {
-        revealObserver.observe(element);
+  revealElements.forEach((element) => {
+    revealObserver.observe(element);
+  });
+
+
+  /* ==================================================
+     ELEMENTOS DO FORMULÁRIO
+     ================================================== */
+
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const companyInput = document.getElementById("company");
+  const subjectInput = document.getElementById("subject");
+  const messageInput = document.getElementById("message");
+
+
+  /* ==================================================
+     VALIDAÇÃO DE E-MAIL
+     ================================================== */
+
+  const isValidEmail = (email) => {
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  };
+
+
+  /* ==================================================
+     MOSTRAR ERRO
+     ================================================== */
+
+  const showError = (input, message) => {
+
+    const field = input.closest(".form-field");
+    const error = field.querySelector(".field-error");
+
+    field.classList.add("error");
+
+    if (error) {
+      error.textContent = message;
+    }
+
+  };
+
+
+  /* ==================================================
+     LIMPAR ERRO
+     ================================================== */
+
+  const clearError = (input) => {
+
+    const field = input.closest(".form-field");
+
+    field.classList.remove("error");
+
+    const error = field.querySelector(".field-error");
+
+    if (error) {
+      error.textContent = "";
+    }
+
+  };
+
+
+  /* ==================================================
+     LIMPAR TODOS OS ERROS
+     ================================================== */
+
+  const clearAllErrors = () => {
+
+    form.querySelectorAll(".form-field").forEach((field) => {
+
+      field.classList.remove("error");
+
+      const error = field.querySelector(".field-error");
+
+      if (error) {
+        error.textContent = "";
+      }
+
     });
 
-
-    /* ==================================================
-       ELEMENTOS DO FORMULÁRIO
-       ================================================== */
-
-    const nameInput = document.getElementById("name");
-    const emailInput = document.getElementById("email");
-    const subjectInput = document.getElementById("subject");
-    const messageInput = document.getElementById("message");
+  };
 
 
-    /* ==================================================
-       VALIDAÇÃO DE E-MAIL
-       ================================================== */
+  /* ==================================================
+     VALIDAÇÃO
+     ================================================== */
 
-    const isValidEmail = (email) => {
+  const validateForm = () => {
 
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    let isValid = true;
 
-    };
-
-
-    /* ==================================================
-       MOSTRAR ERRO
-       ================================================== */
-
-    const showError = (input, message) => {
-
-        const field = input.closest(".form-field");
-        const error = field.querySelector(".field-error");
-
-        field.classList.add("error");
-
-        if (error) {
-            error.textContent = message;
-        }
-
-    };
+    clearAllErrors();
 
 
-    /* ==================================================
-       LIMPAR ERRO
-       ================================================== */
+    /* Nome */
 
-    const clearError = (input) => {
+    if (nameInput.value.trim().length < 2) {
 
-        const field = input.closest(".form-field");
-
-        field.classList.remove("error");
-
-        const error = field.querySelector(".field-error");
-
-        if (error) {
-            error.textContent = "";
-        }
-
-    };
-
-
-    /* ==================================================
-       LIMPAR TODOS OS ERROS
-       ================================================== */
-
-    const clearAllErrors = () => {
-
-        form.querySelectorAll(".form-field").forEach((field) => {
-
-            field.classList.remove("error");
-
-            const error = field.querySelector(".field-error");
-
-            if (error) {
-                error.textContent = "";
-            }
-
-        });
-
-    };
-
-
-    /* ==================================================
-       VALIDAÇÃO
-       ================================================== */
-
-    const validateForm = () => {
-
-        let isValid = true;
-
-        clearAllErrors();
-
-
-        /* Nome */
-
-        if (nameInput.value.trim().length < 2) {
-
-            showError(
-                nameInput,
-                "Digite seu nome."
-            );
-
-            isValid = false;
-        }
-
-
-        /* E-mail */
-
-        if (!isValidEmail(emailInput.value.trim())) {
-
-            showError(
-                emailInput,
-                "Digite um e-mail válido."
-            );
-
-            isValid = false;
-        }
-
-
-        /* Assunto */
-
-        if (!subjectInput.value) {
-
-            showError(
-                subjectInput,
-                "Selecione um assunto."
-            );
-
-            isValid = false;
-        }
-
-
-        /* Mensagem */
-
-        if (messageInput.value.trim().length < 10) {
-
-            showError(
-                messageInput,
-                "Conte um pouco mais sobre sua mensagem."
-            );
-
-            isValid = false;
-        }
-
-
-        return isValid;
-
-    };
-
-
-    /* ==================================================
-       LIMPAR ERRO AO DIGITAR
-       ================================================== */
-
-    [
+      showError(
         nameInput,
+        "Digite seu nome."
+      );
+
+      isValid = false;
+    }
+
+
+    /* E-mail */
+
+    if (!isValidEmail(emailInput.value.trim())) {
+
+      showError(
         emailInput,
+        "Digite um e-mail válido."
+      );
+
+      isValid = false;
+    }
+
+
+    /* Empresa */
+
+    if (!companyInput.value.trim()) {
+
+      showError(
+        companyInput,
+        "Digite o nome da empresa."
+      );
+
+      isValid = false;
+    }
+
+
+    /* Assunto */
+
+    if (!subjectInput.value) {
+
+      showError(
         subjectInput,
-        messageInput
-    ].forEach((input) => {
+        "Selecione um assunto."
+      );
 
-        input.addEventListener("input", () => {
-
-            clearError(input);
-
-            statusMessage.textContent = "";
-            statusMessage.className = "form-status";
-
-        });
-
-    });
+      isValid = false;
+    }
 
 
-    /* ==================================================
-       ENVIO
-       ================================================== */
+    /* Mensagem */
 
-    form.addEventListener("submit", async (event) => {
+    if (messageInput.value.trim().length < 10) {
 
-        event.preventDefault();
+      showError(
+        messageInput,
+        "Conte um pouco mais sobre sua mensagem."
+      );
 
-
-        if (!validateForm()) {
-
-            statusMessage.textContent =
-                "Confira os campos destacados.";
-
-            statusMessage.className =
-                "form-status error";
-
-            return;
-
-        }
+      isValid = false;
+    }
 
 
-        const submitButton =
-            form.querySelector(".contact-submit");
+    return isValid;
 
-        const submitText =
-            submitButton.querySelector(".submit-text");
+  };
 
 
-        const originalText =
-            submitText.textContent;
+  /* ==================================================
+     LIMPAR ERRO AO DIGITAR
+     ================================================== */
 
+  [
+    nameInput,
+    emailInput,
+    companyInput,
+    subjectInput,
+    messageInput
+  ].forEach((input) => {
 
-        /* Estado de carregamento */
+    input.addEventListener("input", () => {
 
-        submitButton.disabled = true;
+      clearError(input);
 
-        submitText.textContent =
-            "Enviando...";
-
-
-        statusMessage.textContent = "";
-
-
-        /*
-         * ==================================================
-         * INTEGRAÇÃO DO FORMULÁRIO
-         * ==================================================
-         *
-         * Aqui você poderá conectar:
-         *
-         * - Formspree
-         * - Web3Forms
-         * - EmailJS
-         * - seu próprio backend
-         *
-         * Exemplo:
-         *
-         * const formData = new FormData(form);
-         *
-         * await fetch("SUA_URL_API", {
-         *     method: "POST",
-         *     body: formData
-         * });
-         *
-         */
-
-
-        try {
-
-            /*
-             * Simulação temporária.
-             *
-             * Remova este timeout quando
-             * conectar o backend.
-             */
-
-            await new Promise((resolve) => {
-                setTimeout(resolve, 1000);
-            });
-
-
-            statusMessage.textContent =
-                "Mensagem enviada com sucesso! Obrigada pelo contato.";
-
-            statusMessage.className =
-                "form-status success";
-
-
-            form.reset();
-
-
-        } catch (error) {
-
-            console.error(
-                "Erro ao enviar formulário:",
-                error
-            );
-
-
-            statusMessage.textContent =
-                "Não foi possível enviar sua mensagem. Tente novamente.";
-
-            statusMessage.className =
-                "form-status error";
-
-
-        } finally {
-
-            submitButton.disabled = false;
-
-            submitText.textContent =
-                originalText;
-
-        }
+      statusMessage.textContent = "";
+      statusMessage.className = "form-status";
 
     });
+
+  });
+
+
+  /* ==================================================
+     ENVIO
+     ================================================== */
+
+  form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+
+    if (!validateForm()) {
+
+      statusMessage.textContent =
+        "Confira os campos destacados.";
+
+      statusMessage.className =
+        "form-status error";
+
+      return;
+
+    }
+
+
+    const submitButton =
+      form.querySelector(".contact-submit");
+
+    const submitText =
+      submitButton.querySelector(".submit-text");
+
+
+    const originalText =
+      submitText.textContent;
+
+
+    /* Estado de carregamento */
+
+    submitButton.disabled = true;
+
+    submitText.textContent =
+      "Enviando...";
+
+
+    statusMessage.textContent = "";
+
+
+    /* Envio para o e-mail através do FormSubmit */
+
+    try {
+
+      const data = Object.fromEntries(new FormData(form));
+
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          ...data,
+          _subject: `Portfólio: ${data.subject}`,
+          _template: "table"
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || String(result.success) !== "true") {
+        throw new Error(result.message || "Falha no envio.");
+      }
+
+
+      statusMessage.textContent =
+        "Mensagem enviada com sucesso! Obrigada pelo contato.";
+
+      statusMessage.className =
+        "form-status success";
+
+
+      form.reset();
+
+
+    } catch (error) {
+
+      console.error(
+        "Erro ao enviar formulário:",
+        error
+      );
+
+
+      statusMessage.textContent =
+        "Não foi possível enviar sua mensagem. Tente novamente.";
+
+      statusMessage.className =
+        "form-status error";
+
+
+    } finally {
+
+      submitButton.disabled = false;
+
+      submitText.textContent =
+        originalText;
+
+    }
+
+  });
 
 });
 
@@ -936,121 +942,121 @@ const footer = document.querySelector(".site-footer");
 
 if (footer) {
 
-    /* =====================================================
-       ANO ATUAL
-    ====================================================== */
+  /* =====================================================
+     ANO ATUAL
+  ====================================================== */
 
-    const year = footer.querySelector("#site-footer-year");
+  const year = footer.querySelector("#site-footer-year");
 
-    if (year) {
-        year.textContent = new Date().getFullYear();
-    }
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
 
-    /* =====================================================
-       ACCORDION DO FOOTER — MOBILE
-    ====================================================== */
+  /* =====================================================
+     ACCORDION DO FOOTER — MOBILE
+  ====================================================== */
 
-    const footerColumns = footer.querySelectorAll(
-        ".site-footer__column"
+  const footerColumns = footer.querySelectorAll(
+    ".site-footer__column"
+  );
+
+  const mobileBreakpoint = 768;
+
+
+  footerColumns.forEach((column) => {
+
+    const button = column.querySelector(
+      ".site-footer__title"
     );
 
-    const mobileBreakpoint = 768;
+    if (!button) return;
 
 
-    footerColumns.forEach((column) => {
+    button.addEventListener("click", () => {
 
-        const button = column.querySelector(
-            ".site-footer__title"
+      /* Accordion funciona somente no mobile */
+
+      if (window.innerWidth > mobileBreakpoint) {
+        return;
+      }
+
+
+      const isOpen =
+        column.classList.contains("is-open");
+
+
+      /* Fecha as outras colunas */
+
+      footerColumns.forEach((otherColumn) => {
+
+        otherColumn.classList.remove(
+          "is-open"
         );
 
-        if (!button) return;
+        const otherButton =
+          otherColumn.querySelector(
+            ".site-footer__title"
+          );
 
-
-        button.addEventListener("click", () => {
-
-            /* Accordion funciona somente no mobile */
-
-            if (window.innerWidth > mobileBreakpoint) {
-                return;
-            }
-
-
-            const isOpen =
-                column.classList.contains("is-open");
-
-
-            /* Fecha as outras colunas */
-
-            footerColumns.forEach((otherColumn) => {
-
-                otherColumn.classList.remove(
-                    "is-open"
-                );
-
-                const otherButton =
-                    otherColumn.querySelector(
-                        ".site-footer__title"
-                    );
-
-                if (otherButton) {
-                    otherButton.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-                }
-
-            });
-
-
-            /* Abre a coluna selecionada */
-
-            if (!isOpen) {
-
-                column.classList.add("is-open");
-
-                button.setAttribute(
-                    "aria-expanded",
-                    "true"
-                );
-
-            }
-
-        });
-
-    });
-
-
-    /* =====================================================
-       RESET AO VOLTAR PARA DESKTOP
-    ====================================================== */
-
-    window.addEventListener("resize", () => {
-
-        if (window.innerWidth > mobileBreakpoint) {
-
-            footerColumns.forEach((column) => {
-
-                column.classList.remove(
-                    "is-open"
-                );
-
-                const button =
-                    column.querySelector(
-                        ".site-footer__title"
-                    );
-
-                if (button) {
-                    button.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-                }
-
-            });
-
+        if (otherButton) {
+          otherButton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
         }
 
+      });
+
+
+      /* Abre a coluna selecionada */
+
+      if (!isOpen) {
+
+        column.classList.add("is-open");
+
+        button.setAttribute(
+          "aria-expanded",
+          "true"
+        );
+
+      }
+
     });
+
+  });
+
+
+  /* =====================================================
+     RESET AO VOLTAR PARA DESKTOP
+  ====================================================== */
+
+  window.addEventListener("resize", () => {
+
+    if (window.innerWidth > mobileBreakpoint) {
+
+      footerColumns.forEach((column) => {
+
+        column.classList.remove(
+          "is-open"
+        );
+
+        const button =
+          column.querySelector(
+            ".site-footer__title"
+          );
+
+        if (button) {
+          button.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+        }
+
+      });
+
+    }
+
+  });
 
 }
