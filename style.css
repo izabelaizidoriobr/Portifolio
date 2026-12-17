@@ -9,3 +9,8 @@
 @import url("./css/home/servicos-hm.css");
 @import url("./css/home/projetosSl.css");
 @import url("./css/home/about.css");
+
+/*PROJETOS*/
+
+/* PAGINA GERAL */
+@import url("./css/projects/projects-geral.css");

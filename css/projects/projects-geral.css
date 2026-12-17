@@ -1,0 +1,31 @@
+/*HERO TITLE*/
+.titulo-projetos-gr {
+  padding-top: 200px;
+  display:
+    flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tpg {
+  max-width: 700px;
+  text-align: center;
+  color: #f6f6f6;
+}
+
+.tpg h1 {
+  font-family: "Inria Serif", serif;
+  font-size: 54px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.tpg p{
+    margin: 22px 0 0;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    font-weight: 400;
+}
+
