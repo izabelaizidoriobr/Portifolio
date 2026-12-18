@@ -21,11 +21,318 @@
   letter-spacing: -1px;
 }
 
-.tpg p{
-    margin: 22px 0 0;
-    font-family: "Inter", sans-serif;
-    font-size: 16px;
-    line-height: 1.45;
-    font-weight: 400;
+.tpg p {
+  margin: 22px 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 400;
 }
 
+/* SESSÃO DOS PROJETOS */
+
+.projects-bg {
+  padding: 48px;
+}
+
+.projects-section-pg {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+/* CARDS */
+.projs-cards-pg {
+  background-color: #f6f6f6;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projs-cards-pg:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card-pg-content {
+  padding: 24px;
+}
+
+.image-card {
+  overflow: hidden;
+  border-radius: 12px;
+  height: 240px;
+}
+
+.image-card img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
+.proj-desc {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.proj-icon img {
+  object-fit: cover;
+  width: 54px;
+  border-radius: 6px;
+}
+
+.proj-text-sc h3 {
+  font-family: "Inria Serif", serif;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #181818;
+}
+
+.proj-text-sc p {
+  margin-top: 4%;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #343434;
+}
+
+/* RESPONSIVIDADE */
+
+/* TABLET - ATÉ 1024px */
+
+@media (max-width: 1024px) {
+
+  /* HERO TITLE */
+  .titulo-projetos-gr {
+    padding: 160px 32px 0;
+  }
+
+  .tpg {
+    max-width: 650px;
+  }
+
+  .tpg h1 {
+    font-size: 46px;
+    line-height: 1.05;
+  }
+
+  .tpg p {
+    font-size: 15px;
+  }
+
+  /* SEÇÃO DE PROJETOS */
+  .projects-bg {
+    padding: 40px 32px;
+  }
+
+  .projects-section-pg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* CARDS */
+  .card-pg-content {
+    padding: 20px;
+  }
+
+  .image-card {
+    height: 220px;
+  }
+
+  .proj-desc {
+    gap: 10px;
+  }
+
+  .proj-icon img {
+    width: 48px;
+  }
+
+  .proj-text-sc h3 {
+    font-size: 19px;
+  }
+
+  .proj-text-sc p {
+    font-size: 14px;
+  }
+}
+
+
+/* MOBILE - ATÉ 767px */
+
+@media (max-width: 767px) {
+
+  /* HERO TITLE */
+  .titulo-projetos-gr {
+    padding: 125px 24px 0;
+  }
+
+  .tpg {
+    max-width: 100%;
+  }
+
+  .tpg h1 {
+    font-size: 38px;
+    line-height: 1.08;
+    letter-spacing: -0.8px;
+  }
+
+  .tpg p {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* SEÇÃO DE PROJETOS */
+  .projects-bg {
+    padding: 32px 24px 48px;
+  }
+
+  .projects-section-pg {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* CARDS */
+  .projs-cards-pg {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .card-pg-content {
+    padding: 16px;
+  }
+
+  /* IMAGENS */
+  .image-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* DESCRIÇÃO DOS PROJETOS */
+  .proj-desc {
+    margin-top: 14px;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .proj-icon img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+  }
+
+  .proj-text-sc {
+    min-width: 0;
+  }
+
+  .proj-text-sc h3 {
+    font-size: 19px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+
+  .proj-text-sc p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+
+/* MOBILE PEQUENO - ATÉ 480px */
+
+@media (max-width: 480px) {
+
+  /* HERO TITLE */
+  .titulo-projetos-gr {
+    padding: 115px 20px 0;
+  }
+
+  .tpg h1 {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+
+  .tpg p {
+    font-size: 13px;
+  }
+
+  /* SEÇÃO DE PROJETOS */
+  .projects-bg {
+    padding: 28px 20px 40px;
+  }
+
+  .projects-section-pg {
+    gap: 16px;
+  }
+
+  /* CARDS */
+  .card-pg-content {
+    padding: 12px;
+  }
+
+  /* IMAGENS */
+  .image-card {
+    aspect-ratio: 16 / 10;
+  }
+
+  /* DESCRIÇÃO */
+  .proj-desc {
+    gap: 10px;
+  }
+
+  .proj-icon img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .proj-text-sc h3 {
+    font-size: 17px;
+  }
+
+  .proj-text-sc p {
+    font-size: 12px;
+  }
+}
+
+
+/* TELAS MUITO PEQUENAS - ATÉ 360px */
+
+@media (max-width: 360px) {
+
+  .titulo-projetos-gr {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .tpg h1 {
+    font-size: 29px;
+  }
+
+  .projects-bg {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+}
+
+.projs-cards-pg {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projs-cards-pg:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
